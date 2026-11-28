@@ -1,0 +1,13 @@
+{
+  "name": "rajobsidian",
+  "description": "Obsidian MCP server with Obsidian's official Connector skills bundled.",
+  "owner": { "name": "vrajkher", "url": "https://github.com/vrajkher" },
+  "plugins": [
+    {
+      "name": "obsidian",
+      "source": "./plugin",
+      "description": "Search, read, and safely edit Obsidian vaults (MCP server + official Obsidian Connector skills).",
+      "version": "0.2.0"
+    }
+  ]
+}

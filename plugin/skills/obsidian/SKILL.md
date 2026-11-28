@@ -7,6 +7,22 @@ description: Work with the user's Obsidian vault - find, read, create, and edit 
 
 Flow: find → read → preview → apply → verify.
 
+## Which skill or tool to use
+
+This plugin bundles Obsidian's official Connector skills next to this server's MCP tools.
+
+- **Format knowledge:** use the official `obsidian-markdown`, `obsidian-bases` and
+  `json-canvas` skills to write correct syntax.
+- **Doing the edit:** use this server's MCP tools when they are connected (`read_note`,
+  `patch_note`, `edit_base`, `edit_canvas`, ...). They preview diffs, detect concurrent changes
+  with ETags, back up, and can be rolled back. They also work with Obsidian closed.
+- **Shell skills:** the official `obsidian-cli` and `obsidian-headless` skills run `obsidian` /
+  `ob` directly. Use them only when this server is not connected, because they bypass its
+  previews, backups and permission checks. With the server connected, use `cli_run` and
+  `headless` instead.
+- `defuddle` (web page → Markdown) and `knap` (templates + data → Markdown) produce text; save
+  their output with `write_note`.
+
 - Find: `search_notes` (supports `tag:#x`, `path:Folder`, `"phrase"`, `[prop:value]`, `/regex/`),
   `list_files`, `backlinks`, `list_tasks`, `choose_notes` (lets the user pick in a form).
 - Read: `read_note` returns `etag`; keep it.

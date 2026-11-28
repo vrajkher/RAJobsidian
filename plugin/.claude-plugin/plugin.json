@@ -1,0 +1,11 @@
+{
+  "name": "obsidian",
+  "version": "0.2.0",
+  "description": "Search, read, and safely edit Obsidian vaults: an MCP server with previews, ETags, backups and rollback, plus Obsidian's official Connector skills for Markdown, Bases, Canvas, the CLI and Headless.",
+  "author": { "name": "vrajkher", "url": "https://github.com/vrajkher" },
+  "homepage": "https://github.com/vrajkher/RAJobsidian",
+  "repository": "https://github.com/vrajkher/RAJobsidian",
+  "license": "MIT",
+  "keywords": ["obsidian", "markdown", "bases", "canvas", "notes", "mcp"],
+  "mcpServers": "./.mcp.json"
+}

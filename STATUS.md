@@ -14,7 +14,13 @@ Last updated: 2026-10-09. All seven planned phases have a working implementation
 | 4. Core plugins etc. | Every current core plugin mapped (data and/or native control); Canvas (JSON Canvas 1.0); Bases (structure + native query); tasks; templates; daily/unique/periodic notes; workspace |
 | 5. OpenAI extensions | Global/thread/file entrypoints, quick action, deep links, structured settings, onboarding skill, display modes, mentions, model context, messages, file opening, resource read/representation/subscriptions/writes, extended forms over MRTR; TS app with browser e2e |
 | 6. Headless & community | `ob` adapter (Sync/Publish, no credentials, conflict guard); registry for Dataview, Tasks, Templater, Periodic Notes |
-| 7. Verification & docs | 113 Python tests + browser e2e; README, user guide, architecture, troubleshooting, verification; install scripts; examples; CI (3 OSes) |
+| 7. Verification & docs | 134 Python tests + browser e2e; README, user guide, architecture, troubleshooting, verification; install scripts; examples; CI (3 OSes) |
+
+## Official Obsidian Connector (bundled)
+
+- Obsidian's official Connector skills `obsidianmd/obsidian-skills` **1.2.3** (`a53f591`, MIT) live in `plugin/skills/`, pinned by sha256 in `plugin/vendor/obsidian-skills.lock.json`.
+- To update: `git clone https://github.com/obsidianmd/obsidian-skills /tmp/os && git -C /tmp/os checkout <tag> && uv run python scripts/sync_obsidian_skills.py /tmp/os --tag <tag>`, then bump the plugin version in the three manifests.
+- The CLI catalog tracks obsidian-help @ `1a4e17c` (adds `heading=` to append/prepend).
 
 ## Known gaps / unresolved
 

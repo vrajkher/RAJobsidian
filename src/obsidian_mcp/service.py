@@ -302,22 +302,34 @@ class ObsidianService:
                                 mode="upsert" if old is not None else "create", action="write_note")
 
     def append_note(self, vault: str | None, path: str, content: str, *, create: bool = True,
-                    inline: bool = False, if_match: str | None = None, dry_run: bool = False) -> dict[str, Any]:
+                    inline: bool = False, heading: str | None = None, if_match: str | None = None,
+                    dry_run: bool = False) -> dict[str, Any]:
+        """Append to the note, or to the end of a heading's section (like CLI `append heading=`)."""
         v = self.vault(vault)
         path = _ensure_md(path) if not v.exists(path) else normalize_rel(path)
-        if not v.exists(path) and not create:
+        if not v.exists(path) and (not create or heading):
             raise ObsidianError(Code.NOT_FOUND, f"{path!r} does not exist.")
         old = v.read_text(path)[0] if v.exists(path) else ""
-        return self._apply_text(v, path, edits.append_text(old, content, inline), old_text=old,
-                                if_match=if_match, dry_run=dry_run, action="append")
+        if heading:
+            new = edits.apply_patch(old, [{"op": "insert", "heading": heading, "content": content,
+                                           "position": "end"}])
+        else:
+            new = edits.append_text(old, content, inline)
+        return self._apply_text(v, path, new, old_text=old, if_match=if_match, dry_run=dry_run, action="append")
 
     def prepend_note(self, vault: str | None, path: str, content: str, *, inline: bool = False,
-                     if_match: str | None = None, dry_run: bool = False) -> dict[str, Any]:
+                     heading: str | None = None, if_match: str | None = None,
+                     dry_run: bool = False) -> dict[str, Any]:
+        """Prepend after frontmatter, or at the start of a heading's section (CLI `prepend heading=`)."""
         v = self.vault(vault)
         path = self._resolve_note_path(v, path)
         old = v.read_text(path)[0]
-        return self._apply_text(v, path, edits.prepend_text(old, content, inline), old_text=old,
-                                if_match=if_match, dry_run=dry_run, action="prepend")
+        if heading:
+            new = edits.apply_patch(old, [{"op": "insert", "heading": heading, "content": content,
+                                           "position": "start"}])
+        else:
+            new = edits.prepend_text(old, content, inline)
+        return self._apply_text(v, path, new, old_text=old, if_match=if_match, dry_run=dry_run, action="prepend")
 
     def patch_note(self, vault: str | None, path: str, ops: list[dict[str, Any]], *, if_match: str | None = None,
                    dry_run: bool = False) -> dict[str, Any]:

@@ -81,6 +81,8 @@ user enabled them, and return a confirm_token that must be shown to the user bef
 VaultArg = Annotated[str | None, Field(description="Vault id or name. Omit to use the default vault.")]
 PathArg = Annotated[str, Field(description="Vault-relative path, e.g. 'Projects/Plan.md'. For notes, "
                                             "a bare note name like 'Plan' also works.")]
+HeadingArg = Annotated[str | None, Field(description="Target a heading's section instead of the whole note, "
+                                                   "e.g. 'Tasks' or a nested path 'Project#Tasks'.")]
 DryRun = Annotated[bool, Field(description="Preview the change as a diff without writing.")]
 IfMatch = Annotated[str | None, Field(description="ETag from a previous read; the edit fails with CONFLICT "
                                                   "if the file changed since.")]
@@ -443,16 +445,20 @@ def build_server(service: ObsidianService | None = None, *, auth: Any = None,
 
     @tool("append_note", "Append to a note", EDIT)
     def append_note(path: PathArg, content: str, vault: VaultArg = None, create: bool = True,
-                    inline: bool = False, if_match: IfMatch = None, dry_run: DryRun = False) -> dict[str, Any]:
-        """Add text at the end of a note (creates it if missing unless create=false)."""
-        return svc.append_note(vault, path, content, create=create, inline=inline, if_match=if_match,
-                               dry_run=dry_run)
+                    inline: bool = False, heading: HeadingArg = None, if_match: IfMatch = None,
+                    dry_run: DryRun = False) -> dict[str, Any]:
+        """Add text at the end of a note, or at the end of one heading's section (creates the note if
+        missing unless create=false)."""
+        return svc.append_note(vault, path, content, create=create, inline=inline, heading=heading,
+                               if_match=if_match, dry_run=dry_run)
 
     @tool("prepend_note", "Prepend to a note", EDIT)
     def prepend_note(path: PathArg, content: str, vault: VaultArg = None, inline: bool = False,
-                     if_match: IfMatch = None, dry_run: DryRun = False) -> dict[str, Any]:
-        """Add text at the start of a note, after its frontmatter."""
-        return svc.prepend_note(vault, path, content, inline=inline, if_match=if_match, dry_run=dry_run)
+                     heading: HeadingArg = None, if_match: IfMatch = None,
+                     dry_run: DryRun = False) -> dict[str, Any]:
+        """Add text at the start of a note (after its frontmatter), or at the start of one heading's section."""
+        return svc.prepend_note(vault, path, content, inline=inline, heading=heading, if_match=if_match,
+                                dry_run=dry_run)
 
     @tool("patch_note", "Edit part of a note", EDIT)
     def patch_note(path: PathArg, ops: Annotated[list[dict[str, Any]], Field(description=(

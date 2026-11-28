@@ -7,6 +7,7 @@ Source-backed inventory of Obsidian and OpenAI MCP Extensions features, and how 
 - Plugin API typings: [`obsidianmd/obsidian-api`](https://github.com/obsidianmd/obsidian-api) 1.14.4 (`obsidian.d.ts`)
 - JSON Canvas: [spec 1.0](https://jsoncanvas.org/spec/1.0/) (2024-03-11)
 - OpenAI MCP Extensions: [`openai/mcp-extensions`](https://github.com/openai/mcp-extensions) `docs/spec.md`, Python SDK `openai-mcp-extensions` 0.1.0, TS SDK `@openai/mcp-extensions` 0.1.0
+- Obsidian Connectors: help page `en/Extending Obsidian/Connectors.md` (obsidian-help @ `1a4e17c`, 2026-11-26) and [`obsidianmd/obsidian-skills`](https://github.com/obsidianmd/obsidian-skills) tag `1.2.3` (`a53f591`). The CLI catalog was regenerated from obsidian-help @ `1a4e17c`.
 - MCP Python SDK `mcp` 2.3.0 (protocol 2026-07-28 with legacy 2025-11-25 fallback); MCP Apps `@modelcontextprotocol/ext-apps` 1.7.5
 
 **Status legend**
@@ -16,6 +17,22 @@ Source-backed inventory of Obsidian and OpenAI MCP Extensions features, and how 
 - ⛔ **Unsupported**: no documented interface exists. It is not faked.
 
 **Adapters:** FS = filesystem (Obsidian may be closed) · CLI = official Obsidian CLI (1.12.7+ installer, app running) · Bridge = optional `bridge-plugin/` (public Plugin API) · Headless = `ob` (open beta, Node 22+).
+
+## 0. Official Obsidian Connectors (released 2026-11-25)
+
+Obsidian's official Connectors are **agent skills, not an MCP server**. Upstream says MCP is planned. All 7 skills are bundled unmodified in `plugin/skills/` and are hash-pinned.
+
+| Skill | Official interface | What our plugin adds | Status | Evidence |
+|---|---|---|---|---|
+| `obsidian-markdown` | Agent skill (format knowledge) | Edits through `write_note` / `patch_note` / `set_properties` with previews and rollback | ✅ bundled | `test_connector_bundle.py`, real `claude plugin install` |
+| `obsidian-bases` | Agent skill | `read_base` / `edit_base` (validated), `query_base` (native) | ✅ bundled | same |
+| `json-canvas` | Agent skill | `read_canvas` / `edit_canvas` (JSON Canvas 1.0 validation) | ✅ bundled | same |
+| `obsidian-cli` | Agent skill running `obsidian` in a shell | `cli_run` + typed tools, catalog-validated and permission-gated | ✅ bundled | same |
+| `obsidian-headless` | Agent skill running `ob` | `headless` tool (no credentials, conflict guard, publish confirmation) | ✅ bundled | same |
+| `defuddle` | Agent skill + separate npm CLI | Save output with `write_note` | ✅ bundled (CLI not wrapped) | same |
+| `knap` | Agent skill + separate npm CLI | Save output with `write_note` | ✅ bundled (CLI not wrapped) | same |
+| Plugin install (Claude Code, Codex/ChatGPT) | Plugin manifests + marketplaces | `plugin/.claude-plugin`, `plugin/.codex-plugin`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` | ✅ | `claude plugin validate`; install smoke test |
+| CLI `heading=` on append/prepend/daily (docs 2026-11-02) | Obsidian CLI | Catalog updated; `append_note` / `prepend_note` take `heading` | ✅ | `test_append_and_prepend_under_heading`, typed-wrapper tests |
 
 ## 1. Vaults, files, attachments
 

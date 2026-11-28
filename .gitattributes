@@ -1,0 +1,4 @@
+# Vendored Obsidian Connector skills must stay byte-identical to upstream on every OS
+# (their sha256 hashes are pinned in plugin/vendor/obsidian-skills.lock.json).
+plugin/skills/** text eol=lf
+plugin/vendor/** text eol=lf

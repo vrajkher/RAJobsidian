@@ -1,7 +1,7 @@
 {
  "source": "https://github.com/obsidianmd/obsidian-help/blob/master/en/Extending%20Obsidian/Obsidian%20CLI.md",
- "source_commit": "b95e59dab8b5d94ff06376f1437c8492f14da80d",
- "source_date": "2026-10-08T21:29:00+00:00",
+ "source_commit": "1a4e17ca0127317143947ca608d2774a48b927e3",
+ "source_date": "2026-11-26T09:57:19-08:00",
  "minimum_installer": "1.12.7",
  "global_params": [
   "vault"
@@ -348,6 +348,13 @@
      "description": "content to append"
     },
     {
+     "name": "heading",
+     "placeholder": "<name>",
+     "choices": null,
+     "required": false,
+     "description": "target heading section"
+    },
+    {
      "name": "paneType",
      "placeholder": "tab|split|window",
      "choices": [
@@ -381,6 +388,13 @@
      "choices": null,
      "required": true,
      "description": "content to prepend"
+    },
+    {
+     "name": "heading",
+     "placeholder": "<name>",
+     "choices": null,
+     "required": false,
+     "description": "target heading section"
     },
     {
      "name": "paneType",
@@ -778,6 +792,13 @@
      "choices": null,
      "required": true,
      "description": "content to append"
+    },
+    {
+     "name": "heading",
+     "placeholder": "<name>",
+     "choices": null,
+     "required": false,
+     "description": "target heading section"
     }
    ],
    "flags": [
@@ -812,6 +833,13 @@
      "choices": null,
      "required": true,
      "description": "content to prepend"
+    },
+    {
+     "name": "heading",
+     "placeholder": "<name>",
+     "choices": null,
+     "required": false,
+     "description": "target heading section"
     }
    ],
    "flags": [

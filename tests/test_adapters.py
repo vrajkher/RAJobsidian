@@ -172,6 +172,9 @@ TYPED_WRAPPER_CALLS = [
     ("publish:remove", {"path": "p"}, []), ("command", {"id": "x"}, []), ("eval", {"code": "1"}, []),
     ("move", {"path": "a", "to": "b"}, []), ("sync:status", {}, []), ("sync:deleted", {}, []), ("publish:site", {}, []),
     ("publish:list", {}, []), ("publish:status", {}, []), ("recents", {}, []), ("workspaces", {}, []),
+    ("append", {"path": "p", "content": "c", "heading": "Tasks"}, []),
+    ("prepend", {"path": "p", "content": "c", "heading": "Tasks"}, ["inline"]),
+    ("daily:append", {"content": "c", "heading": "Log"}, []),
 ]
 
 

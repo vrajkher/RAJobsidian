@@ -1,0 +1,32 @@
+{
+  "upstream": "https://github.com/obsidianmd/obsidian-skills",
+  "tag": "1.2.3",
+  "commit": "a53f5910cd68e7bad88ea52f2f4eb95b9aa40800",
+  "version": "1.2.3",
+  "license": "MIT",
+  "license_file": "plugin/vendor/LICENSE-obsidian-skills",
+  "source_path": "plugins/obsidian/skills",
+  "skills": [
+    "defuddle",
+    "json-canvas",
+    "knap",
+    "obsidian-bases",
+    "obsidian-cli",
+    "obsidian-headless",
+    "obsidian-markdown"
+  ],
+  "files": {
+    "defuddle/SKILL.md": "03f6b519e691cc79290369f05305c1608c0d9f2cfd82e1a8ca430d339b9f862f",
+    "json-canvas/SKILL.md": "4db4e69eea910b598c249e41bcdda85a70856348adaf11c35371198e258d50a6",
+    "json-canvas/references/EXAMPLES.md": "f5ce15a4b74643122396265e8c37c828874a4005794de2aee7030662968768eb",
+    "knap/SKILL.md": "252d2146d9acc76e1b184bd75e4212a3eae3a8b2a77ad8c578b1d8d6a813e22a",
+    "obsidian-bases/SKILL.md": "7a1659e2c00e7b74c8767002213dd977967ddd30dd15a7f33b693e783a4546e9",
+    "obsidian-bases/references/FUNCTIONS_REFERENCE.md": "208fd63aead9bca1975626fea52605e6ab9434dc0529d923feb36b18b8877d3b",
+    "obsidian-cli/SKILL.md": "28f66289b1cf1d245807766d4dafb6f5f76eadc986fe4a7f224da51f50aa7524",
+    "obsidian-headless/SKILL.md": "8359512f18a6891436941774059cca390e9ed0b4bc754cd00826fd2d9c47f5c7",
+    "obsidian-markdown/SKILL.md": "f1c4ff5257d3f9743af797d755cabeef129f553704d5ff67ebf1239f9569f081",
+    "obsidian-markdown/references/CALLOUTS.md": "9912ec2e3f8711f65b8ceb82cc19cbffc5e6f8ccf2ab627e18926c522c383d8b",
+    "obsidian-markdown/references/EMBEDS.md": "63b6205507e28fb58cf200bc348a2b139e50ae739743e2e6316732148973cb7a",
+    "obsidian-markdown/references/PROPERTIES.md": "f2d01b096a1c981a675e86b6a8c46bab271b278497646d465467b8120043b87c"
+  }
+}

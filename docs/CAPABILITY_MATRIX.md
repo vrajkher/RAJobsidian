@@ -7,6 +7,7 @@ Source-backed inventory of Obsidian and OpenAI MCP Extensions features, and how 
 - Plugin API typings: [`obsidianmd/obsidian-api`](https://github.com/obsidianmd/obsidian-api) 1.14.4 (`obsidian.d.ts`)
 - JSON Canvas: [spec 1.0](https://jsoncanvas.org/spec/1.0/) (2024-03-11)
 - OpenAI MCP Extensions: [`openai/mcp-extensions`](https://github.com/openai/mcp-extensions) `docs/spec.md`, Python SDK `openai-mcp-extensions` 0.1.0, TS SDK `@openai/mcp-extensions` 0.1.0
+- Obsidian Connectors: help page `en/Extending Obsidian/Connectors.md` (obsidian-help @ `1a4e17c`, 2026-11-26) and [`obsidianmd/obsidian-skills`](https://github.com/obsidianmd/obsidian-skills) tag `1.2.3` (`a53f591`). The CLI catalog was regenerated from obsidian-help @ `1a4e17c`.
 - MCP Python SDK `mcp` 2.3.0 (protocol 2026-07-28 with legacy 2025-11-25 fallback); MCP Apps `@modelcontextprotocol/ext-apps` 1.7.5
 
 **Status legend**
@@ -16,6 +17,22 @@ Source-backed inventory of Obsidian and OpenAI MCP Extensions features, and how 
 - ⛔ **Unsupported**: no documented interface exists. It is not faked.
 
 **Adapters:** FS = filesystem (Obsidian may be closed) · CLI = official Obsidian CLI (1.12.7+ installer, app running) · Bridge = optional `bridge-plugin/` (public Plugin API) · Headless = `ob` (open beta, Node 22+).
+
+## 0. Official Obsidian Connectors (released 2026-11-25)
+
+Obsidian's official Connectors are **agent skills, not an MCP server**. Upstream says MCP is planned. All 7 skills are bundled unmodified in `plugin/skills/` and are hash-pinned.
+
+| Skill | Official interface | What our plugin adds | Status | Evidence |
+|---|---|---|---|---|
+| `obsidian-markdown` | Agent skill (format knowledge) | Edits through `write_note` / `patch_note` / `set_properties` with previews and rollback | ✅ bundled | `test_connector_bundle.py`, real `claude plugin install` |
+| `obsidian-bases` | Agent skill | `read_base` / `edit_base` (validated), `query_base` (native) | ✅ bundled | same |
+| `json-canvas` | Agent skill | `read_canvas` / `edit_canvas` (JSON Canvas 1.0 validation) | ✅ bundled | same |
+| `obsidian-cli` | Agent skill running `obsidian` in a shell | `cli_run` + typed tools, catalog-validated and permission-gated | ✅ bundled | same |
+| `obsidian-headless` | Agent skill running `ob` | `headless` tool (no credentials, conflict guard, publish confirmation) | ✅ bundled | same |
+| `defuddle` | Agent skill + separate npm CLI | Save output with `write_note` | ✅ bundled (CLI not wrapped) | same |
+| `knap` | Agent skill + separate npm CLI | Save output with `write_note` | ✅ bundled (CLI not wrapped) | same |
+| Plugin install (Claude Code, Codex/ChatGPT) | Plugin manifests + marketplaces | `plugin/.claude-plugin`, `plugin/.codex-plugin`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` | ✅ | `claude plugin validate`; install smoke test |
+| CLI `heading=` on append/prepend/daily (docs 2026-11-02) | Obsidian CLI | Catalog updated; `append_note` / `prepend_note` take `heading` | ✅ | `test_append_and_prepend_under_heading`, typed-wrapper tests |
 
 ## 1. Vaults, files, attachments
 
@@ -56,7 +73,7 @@ Source-backed inventory of Obsidian and OpenAI MCP Extensions features, and how 
 | Merge, extract (Note composer) | Note composer | FS | – | ✅ | `test_merge_and_extract` | Note composer templates are not applied |
 | Link insertion, link repair | – | FS | – | ✅ | `test_link_notes_and_repair` | |
 | Duplicate detection | – | FS | – | ✅ | `test_duplicates_and_related` | Exact, near (shingles), and same name |
-| Semantic search | – | FS | – | 🟠 | `related_notes` (TF-IDF) | Local TF-IDF only. No external embedding provider is implemented, by design for privacy. |
+| Semantic search | – | FS + user's embedding endpoint | opt-in (`semantic_search`); local model server by default | ✅ | `tests/test_semantic.py` | Off by default. Any OpenAI-compatible `/embeddings` endpoint (Ollama, LM Studio, llama.cpp, vLLM; remote only with `embedding_allow_remote`). Excludes folders and `ai: false` notes. Incremental cache. `related_notes` (TF-IDF) still works offline. |
 
 ## 3. Core plugins
 
@@ -170,5 +187,5 @@ Optional official plugins:
 | Concurrency (per-vault locks, ETags), safe retries (idempotent reads) | ✅ | concurrency test |
 | Secret redaction (`bridge_token` never echoed; config 0600) | ✅ | `public_dict` |
 | Prompt-injection stance (note content is data; permissions not model-changeable) | ✅ design | instructions, settings exclusions |
-| Cancellation / timeouts / progress | 🟠 | CLI/Headless timeouts implemented; no progress notifications yet |
-| Per-user isolation over HTTP | 🟠 | One process per user (`OBSIDIAN_MCP_HOME`); no multi-tenant OAuth |
+| Cancellation / timeouts / progress | ✅ | `tests/test_progress.py`: `batch_edit` and `headless` send `notifications/progress`; cancelling stops the work (batch rolls back atomically; the `ob` process is killed). CLI/Headless timeouts. |
+| Per-user isolation over HTTP (OAuth 2.1 resource server) | ✅ | `tests/test_oauth.py`: RFC 7662 introspection (fail-closed, audience-checked), protected-resource metadata, per-user vault allow-lists, admin-only changes, read-only tokens; real HTTP end-to-end |

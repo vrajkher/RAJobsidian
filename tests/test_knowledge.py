@@ -188,3 +188,21 @@ def test_bases_structure(service, vault_dir):
 def test_rename_bare_wikilink_keeps_alias_and_short_form(service, vault_dir):
     service.rename_file(None, "Ideas.md", "Concepts")
     assert "[[Concepts|my ideas]]" in (vault_dir / "Home.md").read_text(encoding="utf-8")
+
+
+def test_append_and_prepend_under_heading(service, vault_dir):
+    service.append_note(None, "Projects/Plan.md", "- appended goal", heading="Goals")
+    service.prepend_note(None, "Projects/Plan.md", "First note line", heading="Notes")
+    text = (vault_dir / "Projects/Plan.md").read_bytes().decode("utf-8")
+    assert text == "# Plan\n## Goals\nGoal text\n- appended goal\n## Notes\nFirst note line\nBack to [[Home]].\n"
+    with pytest.raises(ObsidianError) as exc:
+        service.append_note(None, "Projects/Plan.md", "x", heading="Nope")
+    assert exc.value.code == "PATCH_FAILED"
+    with pytest.raises(ObsidianError):
+        service.append_note(None, "Missing.md", "x", heading="Goals")  # never creates a note for a heading
+
+
+def test_heading_append_keeps_crlf_and_unicode(service, vault_dir):
+    (vault_dir / "Gu.md").write_bytes("# નમસ્તે\r\nએક\r\n# બીજું\r\nબે\r\n".encode())
+    service.append_note(None, "Gu.md", "નવું", heading="નમસ્તે")
+    assert (vault_dir / "Gu.md").read_bytes().decode() == "# નમસ્તે\r\nએક\r\nનવું\r\n# બીજું\r\nબે\r\n"
